@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/styles/global.css" />
+    <link rel="stylesheet" href="src/styles/cadastro.css" />
+    <title>TechFood - Cadastrar Prato</title>
+  </head>
+  <body>
+
+    <header id="topo-loja">
+      <h1 id="titulo-site">TechFood - Sabor & Saber</h1>
+      <p id="boas-vindas">Carregando...</p>
+
+      <input type="checkbox" id="bt_menu" />
+      <label for="bt_menu" id="label-menu" aria-label="Abrir menu de navegação">&#9776;</label>
+
+      <nav id="menu" role="navigation" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Cardápio</a></li>
+          <li><a href="cadastro.html" class="menu-ativo">Cadastrar Prato</a></li>
+          <li><a href="pedidos.html">Meus Pedidos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="secao-cadastro">
+        <h2 class="titulo-secao">🍽️ Cadastrar Novo Prato</h2>
+        
+        <div class="container-form">
+          <form id="form-cadastro-prato">
+            
+            <div class="grupo-campo">
+              <label for="nome-prato">Nome do Prato:</label>
+              <input 
+                type="text" 
+                id="nome-prato" 
+                required 
+                placeholder="Ex: Lasanha de Berinjela" 
+                maxlength="50" 
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="categoria-prato">Categoria:</label>
+              <input 
+                type="text" 
+                id="categoria-prato" 
+                required 
+                placeholder="Ex: Massas, Carnes, Bebidas" 
+                maxlength="30" 
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="preco-prato">Preço (R$):</label>
+              <input 
+                type="number" 
+                id="preco-prato" 
+                step="0.01" 
+                min="0.01" 
+                required 
+                placeholder="Ex: 34.90" 
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="arquivo-imagem">Foto do Prato (Arquivo):</label>
+              <input 
+                type="file" 
+                id="arquivo-imagem" 
+                accept="image/*" 
+                required 
+              />
+            </div>
+
+            <button type="submit" id="btn-salvar-prato" class="btn-pedido">
+              Salvar e Publicar no Cardápio
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer id="rodape">
+      <div class="info-footer">
+        <p><strong>TechFood 2026</strong></p>
+        <p>Escola SENAI Ítalo Bologna - Itu/SP</p>
+        <p>Av. das Nações, 1500</p>
+      </div>
+      <p id="data-hora-footer"></p>
+    </footer>
+
+    <script src="src/scripts/global.js"></script>
+    <script src="src/scripts/api.js"></script>
+    <script src="src/scripts/cadastro.js"></script>
+  </body>
+</html>
