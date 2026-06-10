@@ -133,6 +133,7 @@ a.menu-ativo {
   margin-top: 10px;
 }
 
+<<<<<<< HEAD
 /* ═══════════════════════════════════════════════════════════
    MODAIS — padrão compartilhado entre todas as páginas
    ═══════════════════════════════════════════════════════════ */
@@ -264,6 +265,8 @@ a.menu-ativo {
   background: #a93226;
 }
 
+=======
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 /* ── RESPONSIVO ─────────────────────────────────────────── */
 @media screen and (max-width: 600px) {
   #label-menu {

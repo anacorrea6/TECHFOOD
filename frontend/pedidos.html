@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="src/styles/global.css" />
     <link rel="stylesheet" href="src/styles/pedidos.css" />
+<<<<<<< HEAD
     <title>TechFood - Meus Pedidos</title>
+=======
+    <title>TechFood - Painel da Cozinha</title>
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
   </head>
   <body>
     <header id="topo-loja">
@@ -13,6 +17,7 @@
       <p id="boas-vindas">Carregando...</p>
 
       <input type="checkbox" id="bt_menu" />
+<<<<<<< HEAD
       <label for="bt_menu" id="label-menu" aria-label="Abrir menu de navegação"
         >&#9776;</label
       >
@@ -22,20 +27,38 @@
           <li><a href="index.html">Cardápio</a></li>
           <li><a href="cadastro.html">Cadastrar Prato</a></li>
           <li><a href="pedidos.html" class="ativo">Meus Pedidos</a></li>
+=======
+      <label for="bt_menu" id="label-menu" aria-label="Abrir menu"
+        >&#9776;</label
+      >
+
+      <nav id="menu">
+        <ul>
+          <li><a href="index.html">Cardápio</a></li>
+          <li><a href="pedidos.html" class="ativo">Meus Pedidos</a></li>
+          <li><a href="cadastro.html">Cadastrar Prato</a></li>
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
         </ul>
       </nav>
     </header>
 
     <main>
       <section id="secao-pedidos">
+<<<<<<< HEAD
         <h2 class="titulo-secao">&#128722; Meus Pedidos</h2>
 
+=======
+        <h2 class="titulo-secao">&#128722; Painel da Cozinha</h2>
+
+        <!-- Resumo rápido — preenchido por renderizarPedidos() -->
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
         <div id="resumo-pedidos">
           <span id="contador-itens">0 itens</span>
           <span id="valor-total-resumo">R$ 0,00</span>
         </div>
 
         <!--
+<<<<<<< HEAD
           Lista de pedidos — começa com uma mensagem padrão.
           O pedidos.js substitui o conteúdo ao carregar a página.
         -->
@@ -58,6 +81,20 @@
               &#8592; Voltar ao Cardápio
             </a>
           </div>
+=======
+          Lista de pedidos — preenchida pelo pedidos.js via GET /pedidos.
+          Aula 8: lia do localStorage.
+          Aula 9: busca do banco de dados via API.
+          Cada item mostra o status e um botão para avançar o fluxo:
+          pendente → preparo → pronto → entregue
+        -->
+        <ol id="lista-pedidos" aria-label="Lista de pedidos">
+          <li class="pedido-vazio">Carregando pedidos...</li>
+        </ol>
+
+        <div id="total-pedidos">
+          <strong>Total Geral: <span id="valor-total">R$ 0,00</span></strong>
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
         </div>
       </section>
     </main>
@@ -72,10 +109,18 @@
     </footer>
 
     <!--
+<<<<<<< HEAD
       global.js antes do pedidos.js — saudação e data do footer
       precisam estar disponíveis quando a página carregar.
     -->
     <script src="src/scripts/global.js"></script>
+=======
+      api.js antes do pedidos.js — pedidos.js chama
+      buscarPedidos() e atualizarStatusPedido() do api.js.
+    -->
+    <script src="src/scripts/global.js"></script>
+    <script src="src/scripts/api.js"></script>
+>>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
     <script src="src/scripts/pedidos.js"></script>
   </body>
 </html>
