@@ -96,7 +96,7 @@ async function renderizarCardapio() {
 // ─────────────────────────────────────────────────────────────────────────────
 // inicializarHoverCards()
 // Aula 8: sem mudanças. Mantido exatamente como estava.
-=======
+
    [✔] Aulas 5/6  — Subtotal, hover, botão pedir
    [✔] Aula 7     — Delegação, parentElement, quantidade moderna, badge
    [✔] Aula 8     — Código solto virou funções dentro do DOMContentLoaded.
@@ -105,7 +105,7 @@ async function renderizarCardapio() {
                     Resumo migrou para pedidos.js.
    [ ] Aula 10    — renderizarPratosDinamicos() (integração com cadastro.js)
    [ ] Futuro     — Substituir localStorage por chamadas à API (back-end)
-   ========================================================== */
+ 
 
 document.addEventListener("DOMContentLoaded", function () {
   inicializarSubtotal();
@@ -157,8 +157,7 @@ function inicializarSubtotal() {
 //
 // Aula 8: virou função e passou para dentro do DOMContentLoaded,
 //   garantindo que os cards já existem antes de tentar selecioná-los.
-//   O efeito visual (subir e sombra) fica no CSS :hover — mais performático.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+
 // ─────────────────────────────────────────────────────────────────────────────
 function inicializarHoverCards() {
   const cards = document.querySelectorAll(".card");
@@ -175,7 +174,7 @@ function inicializarHoverCards() {
   });
 }
 
-<<<<<<< HEAD
+
 // ─────────────────────────────────────────────────────────────────────────────
 // inicializarVitrine()
 // Aula 8: delegação de eventos no <main> com btn-menos, btn-mais e btn-pedido.
@@ -186,7 +185,7 @@ function inicializarHoverCards() {
 //     — o botão é passado como parâmetro para o feedback ser controlado
 //       dentro da função (que agora depende da resposta do servidor)
 //   O resto da delegação (btn-menos, btn-mais) é idêntico à Aula 8.
-=======
+
 
 // ─────────────────────────────────────────────────────────────────────────────
 // inicializarVitrine()
@@ -203,7 +202,7 @@ function inicializarHoverCards() {
 //     pedidos.html os exibe via pedidos.js.
 //   ⚠ Badge some após 2s (na Aula 7 ficava preso enquanto o item existia)
 //   ⚠ Reset da quantidade após pedido (não existia na Aula 7)
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+
 // ─────────────────────────────────────────────────────────────────────────────
 function inicializarVitrine() {
   const main = document.querySelector("main");
@@ -212,11 +211,11 @@ function inicializarVitrine() {
   main.addEventListener("click", function (event) {
     const clicado = event.target;
 
-<<<<<<< HEAD
+
     // ── Botão MENOS — idêntico à Aula 8 ─────────────────────────────────────
-=======
+
     // ── Botão MENOS ──────────────────────────────────────────────────────────
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+
     if (clicado.classList.contains("btn-menos")) {
       const box    = clicado.parentElement;
       const spanQtd = box.querySelector(".qtd-valor");
@@ -225,11 +224,11 @@ function inicializarVitrine() {
       return;
     }
 
-<<<<<<< HEAD
+ HEAD
     // ── Botão MAIS — idêntico à Aula 8 ──────────────────────────────────────
-=======
+
     // ── Botão MAIS ───────────────────────────────────────────────────────────
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+
     if (clicado.classList.contains("btn-mais")) {
       const box    = clicado.parentElement;
       const spanQtd = box.querySelector(".qtd-valor");
@@ -242,7 +241,7 @@ function inicializarVitrine() {
     if (clicado.classList.contains("btn-pedido")) {
       event.preventDefault();
 
-<<<<<<< HEAD
+
       const card      = clicado.parentElement;
 
       // ⚠ Aula 9: lê o data-id do card (produto_id do banco)
@@ -251,7 +250,7 @@ function inicializarVitrine() {
       const quantidade = Number(card.querySelector(".qtd-valor").textContent);
 
       salvarPedido(produtoId, quantidade, clicado);
-=======
+
       const card       = clicado.parentElement;
       const nomePrato  = card.querySelector("h3").textContent;
       const quantidade = Number(card.querySelector(".qtd-valor").textContent);
@@ -294,12 +293,11 @@ function inicializarVitrine() {
       // ⚠ MUDANÇA 3: salvarPedido() no lugar de adicionarItemAoResumo()
       salvarPedido({ nome: nomePrato, preco: preco, qtd: quantidade });
       atualizarContadorPedidos();
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
     }
   });
 }
 
-<<<<<<< HEAD
+
 // ─────────────────────────────────────────────────────────────────────────────
 // atualizarPrecoCard()
 // Aula 8: sem mudanças. Recalcula o preço no card quando muda a quantidade.
@@ -414,7 +412,7 @@ function salvarPedido(pedido) {
 function atualizarContadorPedidos() {
   const lista = JSON.parse(localStorage.getItem("techfood_pedidos") || "[]");
   const total = lista.reduce(function (acc, p) { return acc + p.qtd; }, 0);
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+
 
   const linkMenu = document.querySelector("#menu a[href='pedidos.html']");
   if (!linkMenu) return;
@@ -427,7 +425,7 @@ function atualizarContadorPedidos() {
 
   badge.textContent = total;
   linkMenu.classList.add("menu-ativo");
-<<<<<<< HEAD
+
 }
 
 
@@ -468,6 +466,4 @@ function atualizarContadorPedidos() {
 //     }
 //   });
 // }
-=======
-}
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
+

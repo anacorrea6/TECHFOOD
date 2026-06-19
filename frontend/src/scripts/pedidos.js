@@ -1,50 +1,15 @@
-/* ==========================================================
-<<<<<<< HEAD
-   PEDIDOS.JS — Meus Pedidos (pedidos.html)
-
-   ROADMAP DESTE ARQUIVO:
-   [✔] Aula 8  — renderizarPedidos(): lê localStorage e monta lista com createElement.
-                 configurarLimparPedidos(): remove chave do localStorage e re-renderiza.
-   [✔] Aula 9  — configurarEnviarCozinha(): envia carrinho ao banco via POST /pedidos.
-                   Fluxo: "Pedir Agora" → localStorage → "Enviar para Cozinha" → API.
-                 Conceito de mesa: sessionStorage acumula Total Geral a cada envio.
-                   "Limpar Pedidos" apaga só o carrinho — total da mesa não zera.
-                 gerarBotaoStatus() + avancarStatus(): referência de PATCH em ação —
-                   avança o status do pedido (pendente → preparo → pronto → entregue).
-                 configurarVerConta() + renderizarContaMesa(): painel da conta da mesa,
-                   mostra histórico de tudo que foi enviado à cozinha na sessão.
-   [ ] Futuro  — renderizarFilaCozinha(): painel da cozinha em tempo real.
-                   GET /pedidos com polling ou WebSocket — exibe todos os pedidos
-                   com controle de status para a equipe da cozinha.
-                 Separação de telas: pedidos.html para o cliente,
-                   cozinha.html para a equipe — cada um com sua visão.
-=======
-   PEDIDOS.JS — Lógica da página de Pedidos (pedidos.html)
-
-   ROADMAP DESTE ARQUIVO:
-   [✔] Aula 8  — Criado: adicionarItemAoResumo() e o botão Limpar
-                 migraram do aula7.js para cá e evoluíram.
-                 Em vez de criar itens na mesma página do cardápio,
-                 agora lemos do localStorage e exibimos em pedidos.html.
-   [ ] Futuro  — Substituir localStorage por chamadas à API (back-end)
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
-   ========================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   renderizarPedidos();
   configurarLimparPedidos();
-<<<<<<< HEAD
   configurarEnviarCozinha(); // NEW — envia carrinho para a API
   configurarVerConta();      // NEW — abre/recolhe o painel da conta da mesa
   configurarFecharConta();   // NEW — encerra a sessão da mesa e volta ao início
-=======
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 });
 
 
 // ─────────────────────────────────────────────────────────────────────────────
 // renderizarPedidos()
-<<<<<<< HEAD
 // Aula 8: lia o array do localStorage e montava <li> com createElement.
 //   Campos: { nome, preco, qtd, subtotal }
 //
@@ -57,19 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
 //   #valor-total (rodapé) = conta da mesa: totalMesa (sessionStorage) +
 //     totalCarrinho. Acumula a cada "Enviar para Cozinha" e nunca zera
 //     ao "Limpar Pedidos" — o que foi à cozinha já foi pedido.
-=======
-// Aula 7: adicionarItemAoResumo() criava um <li> por clique na mesma
-//   página do cardápio — createElement + appendChild em tempo real.
-//
-// Aula 8: migrou para cá e evoluiu. Agora lemos TODOS os pedidos
-//   do localStorage de uma vez ao abrir pedidos.html e montamos
-//   a lista completa. O mesmo createElement + appendChild da Aula 7
-//   continua aqui — mesma técnica, contexto diferente.
-//
-// reduce(): percorre o array acumulando um resultado.
-//   Aqui soma as quantidades de todos os pedidos para o contador.
-//   Funciona como um forEach, mas devolve um único valor ao final.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 // ─────────────────────────────────────────────────────────────────────────────
 function renderizarPedidos() {
   const lista        = document.querySelector("#lista-pedidos");
@@ -79,82 +31,45 @@ function renderizarPedidos() {
 
   if (!lista) return;
 
-<<<<<<< HEAD
   // Conta da mesa: acumulado de pedidos já enviados à cozinha nesta sessão.
   // sessionStorage persiste enquanto a aba estiver aberta — cada mesa é uma sessão.
   const totalMesa = parseFloat(sessionStorage.getItem("techfood_total_mesa") || "0");
 
-=======
-  // Padrão seguro: || "[]" evita JSON.parse(null) que lançaria erro
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
   const pedidos = JSON.parse(localStorage.getItem("techfood_pedidos") || "[]");
 
   if (pedidos.length === 0) {
     lista.innerHTML =
-<<<<<<< HEAD
       "<li class='pedido-vazio'>Nenhum item ainda. Acesse o " +
       "<a href='index.html'>Cardápio</a> para adicionar! 😊</li>";
     // Carrinho vazio: resumo vai a zero, mas o Total Geral da mesa permanece
     if (spanResumo)   spanResumo.textContent   = "R$ 0,00";
     if (spanTotal)    spanTotal.textContent    = `R$ ${totalMesa.toFixed(2).replace(".", ",")}`;
-=======
-      "<li class='pedido-vazio'>Nenhum pedido ainda. Acesse o " +
-      "<a href='index.html'>Cardápio</a> para adicionar! 😊</li>";
-    if (spanTotal)    spanTotal.textContent    = "R$ 0,00";
-    if (spanResumo)   spanResumo.textContent   = "R$ 0,00";
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
     if (spanContador) spanContador.textContent = "0 itens";
     return;
   }
 
-<<<<<<< HEAD
   lista.innerHTML = "";
   let totalCarrinho = 0;
 
   pedidos.forEach(function (pedido, indice) {
     // createElement + appendChild — Aula 7, mesmo padrão.
-=======
-  // Limpa antes de renderizar — evita duplicatas se chamada mais de uma vez
-  lista.innerHTML = "";
-  let total = 0;
-
-  pedidos.forEach(function (pedido, indice) {
-    // createElement + appendChild — Aula 7, mesmo padrão, nova página.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
     const li = document.createElement("li");
     li.classList.add("item-pedido");
 
     const textoSpan = document.createElement("span");
     textoSpan.innerHTML =
-<<<<<<< HEAD
       `<strong>${pedido.nome}</strong>` +
       ` — ${pedido.quantidade}x` +
       ` R$ ${pedido.preco.toFixed(2).replace(".", ",")}` +
       ` = <span class='subtotal-item'>R$ ${pedido.subtotal.toFixed(2).replace(".", ",")}</span>`;
-=======
-      "<strong>" + pedido.nome + "</strong>" +
-      " — " + pedido.qtd + "x" +
-      " R$ " + pedido.preco.toFixed(2).replace(".", ",") +
-      " = <span class='subtotal-item'>R$ " +
-      pedido.subtotal.toFixed(2).replace(".", ",") + "</span>";
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 
     const btnRemover = document.createElement("button");
     btnRemover.textContent = "✕";
     btnRemover.classList.add("btn-remover-item");
 
-<<<<<<< HEAD
     // remove do array pelo índice, salva e re-renderiza
     btnRemover.addEventListener("click", function () {
       const lista = JSON.parse(localStorage.getItem("techfood_pedidos") || "[]");
-=======
-    // Ao clicar: remove do array pelo índice, salva e re-renderiza.
-    // splice(indice, 1) remove 1 elemento na posição exata do pedido.
-    btnRemover.addEventListener("click", function () {
-      const lista = JSON.parse(
-        localStorage.getItem("techfood_pedidos") || "[]"
-      );
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
       lista.splice(indice, 1);
       localStorage.setItem("techfood_pedidos", JSON.stringify(lista));
       renderizarPedidos();
@@ -163,7 +78,6 @@ function renderizarPedidos() {
     li.appendChild(textoSpan);
     li.appendChild(btnRemover);
     lista.appendChild(li);
-<<<<<<< HEAD
     totalCarrinho += pedido.subtotal;
   });
 
@@ -177,55 +91,23 @@ function renderizarPedidos() {
   const totalItens = pedidos.reduce(function (acc, p) { return acc + p.quantidade; }, 0);
   if (spanContador) {
     spanContador.textContent = `${totalItens} ${totalItens === 1 ? "item" : "itens"}`;
-=======
-    total += pedido.subtotal;
-  });
-
-  const totalFmt = "R$ " + total.toFixed(2).replace(".", ",");
-  if (spanTotal)  spanTotal.textContent  = totalFmt;
-  if (spanResumo) spanResumo.textContent = totalFmt;
-
-  // reduce acumula as quantidades — devolve o total de itens
-  const totalItens = pedidos.reduce(function (acc, p) {
-    return acc + p.qtd;
-  }, 0);
-  if (spanContador) {
-    spanContador.textContent =
-      totalItens + (totalItens === 1 ? " item" : " itens");
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
   }
 }
 
 
 // ─────────────────────────────────────────────────────────────────────────────
 // configurarLimparPedidos()
-<<<<<<< HEAD
 // Aula 8: removeItem() limpa a chave do localStorage e re-renderiza.
 //
 // Aula 9: só apaga o carrinho atual (localStorage) — NÃO toca no totalMesa
 //   do sessionStorage. O cliente pode desistir de enviar itens que ainda
 //   estão na lista, mas pedidos já enviados à cozinha já foram pedidos.
-=======
-// Aula 7: o botão Limpar estava como código SOLTO no aula7.js —
-//   usava um loop firstElementChild + remove() para esvaziar a lista
-//   na mesma página.
-//
-// Aula 8: virou função, migrou para cá e evoluiu.
-//   Em vez de remover elementos do DOM um por um, removemos a chave
-//   do localStorage e re-renderizamos — mais simples e correto
-//   para o novo contexto de página dedicada.
-//
-//   removeItem("chave") é mais preciso que clear():
-//   remove só os pedidos, sem apagar pratos cadastrados
-//   ou qualquer outra chave futura do projeto.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 // ─────────────────────────────────────────────────────────────────────────────
 function configurarLimparPedidos() {
   const btn = document.querySelector("#btn-limpar-pedidos");
   if (!btn) return;
 
   btn.addEventListener("click", function () {
-<<<<<<< HEAD
     // Apaga só o carrinho — o Total Geral acumulado da mesa permanece intacto
     localStorage.removeItem("techfood_pedidos");
     renderizarPedidos();
@@ -490,9 +372,4 @@ async function avancarStatus(pedidoId, novoStatus) {
   } catch (erro) {
     alert(`Erro ao atualizar status: ${erro.message}`);
   }
-=======
-    localStorage.removeItem("techfood_pedidos");
-    renderizarPedidos();
-  });
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 }

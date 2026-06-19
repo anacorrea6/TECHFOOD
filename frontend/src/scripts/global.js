@@ -2,7 +2,6 @@
    GLOBAL.JS — Funções compartilhadas por todas as páginas.
 
    ROADMAP DESTE ARQUIVO:
-<<<<<<< HEAD
    [✔] Aula 8  — exibirBoasVindas() com precisão de minutos (hora + min/60).
                  exibirDataFooter() e fecharMenuAoNavegar() (mobile).
    [✔] Aula 9  — solicitarNomeCliente(): modal de boas-vindas com sessionStorage.
@@ -14,19 +13,11 @@
                  Requer que cadastro.js notifique global.js após salvar.
    [ ] Futuro  — Modo admin: ocultar/exibir "Cadastrar Prato" no menu
                  dependendo de autenticação (localStorage["techfood_admin"]).
-=======
-   [✔] Aula 8  — Criado: saudação, data do footer e menu mobile
-                 migraram do aula7.js para cá porque o projeto
-                 agora tem múltiplas páginas (index, cadastro, pedidos).
-                 O que é de todas as páginas não pode viver num arquivo
-                 que só carrega em uma delas.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 
    Carregado ANTES de qualquer script de página em todos os HTMLs.
    ========================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
-<<<<<<< HEAD
   solicitarNomeCliente(); // NEW — exibe popup se ainda não tem nome na sessão
   exibirNomeCliente();    // NEW — atualiza saudação com o nome confirmado
   exibirBoasVindas();
@@ -111,32 +102,6 @@ function exibirBoasVindas() {
 
   const agora    = new Date();
   const horaExata = agora.getHours() + agora.getMinutes() / 60;
-=======
-  exibirBoasVindas();
-  exibirDataFooter();     // NEW
-  fecharMenuAoNavegar();  // NEW
-});
-
-
-// ─────────────────────────────────────────────────────────────────────────────
-// exibirBoasVindas()
-// Aula 7: estava como código SOLTO no aula7.js — comparava só getHours()
-//   e só funcionava no index.html.
-//
-// Aula 8: virou função, migrou para cá e evoluiu.
-//   hora + minutos/60 gera um valor decimal preciso:
-//   12:30 → 12.5 → "Boa tarde" corretamente.
-//   Só getHours() faria 12:01 e 12:59 parecerem iguais (ambos = 12).
-//
-//   Agora roda em index.html, cadastro.html e pedidos.html —
-//   as três páginas têm o mesmo #boas-vindas no header.
-// ─────────────────────────────────────────────────────────────────────────────
-function exibirBoasVindas() {
-  const agora   = new Date();
-  const hora    = agora.getHours();
-  const minutos = agora.getMinutes();
-  const horaExata = hora + minutos / 60;
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 
   let saudacao;
   if (horaExata >= 5 && horaExata < 12) {
@@ -151,27 +116,15 @@ function exibirBoasVindas() {
   if (elemSaudacao) elemSaudacao.textContent = saudacao;
 }
 
-<<<<<<< HEAD
 // ─────────────────────────────────────────────────────────────────────────────
 // exibirDataFooter()
 // Aula 8: exibe a data atual no rodapé de todas as páginas. Sem mudanças.
-=======
-
-// ─────────────────────────────────────────────────────────────────────────────
-// exibirDataFooter()                                                      NEW
-// Aula 8: exibe a data atual no rodapé de todas as páginas.
-//   O #data-hora-footer existe em index.html, cadastro.html e pedidos.html.
-//
-// toLocaleDateString com opções formata em português completo:
-//   "quinta-feira, 12 de março de 2026"
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 // ─────────────────────────────────────────────────────────────────────────────
 function exibirDataFooter() {
   const elemFooter = document.querySelector("#data-hora-footer");
   if (!elemFooter) return;
 
   const agora = new Date();
-<<<<<<< HEAD
   elemFooter.textContent = agora.toLocaleDateString("pt-BR", {
     weekday: "long",
     year:    "numeric",
@@ -183,27 +136,6 @@ function exibirDataFooter() {
 // ─────────────────────────────────────────────────────────────────────────────
 // fecharMenuAoNavegar()
 // Aula 8: fecha o menu hambúrguer no mobile ao clicar em link. Sem mudanças.
-=======
-  const dataFormatada = agora.toLocaleDateString("pt-BR", {
-    weekday: "long",
-    year:    "numeric",
-    month:   "long",
-    day:     "numeric"
-  });
-
-  elemFooter.textContent = dataFormatada;
-}
-
-
-// ─────────────────────────────────────────────────────────────────────────────
-// fecharMenuAoNavegar()                                                   NEW
-// Aula 8: no mobile, fecha o menu hambúrguer automaticamente ao clicar
-//   em qualquer link de navegação.
-//
-// window.matchMedia verifica se uma media query CSS está ativa —
-//   a mesma lógica do @media (max-width: 600px) do CSS, acessível pelo JS.
-//   Se não for mobile, encerra sem adicionar eventos desnecessários.
->>>>>>> 983725ed3ac8994915964d51cdbd2a7314a0484e
 // ─────────────────────────────────────────────────────────────────────────────
 function fecharMenuAoNavegar() {
   const isMobile = window.matchMedia("(max-width: 600px)").matches;
